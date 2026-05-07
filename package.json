@@ -1,0 +1,22 @@
+{
+  "name": "team-task-manager",
+  "version": "1.0.0",
+  "description": "Full-stack team task manager with authentication, projects, teams, tasks, dashboard, and role-based access control.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "dev": "NODE_ENV=development node --watch --experimental-sqlite server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "task-manager",
+    "full-stack",
+    "sqlite",
+    "rest-api",
+    "rbac"
+  ],
+  "author": "",
+  "license": "MIT"
+}

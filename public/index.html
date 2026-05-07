@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section id="auth-view" class="auth-layout">
+        <div class="brand-panel">
+          <div class="logo">TT</div>
+          <h1>Team Task Manager</h1>
+          <p>Plan projects, assign ownership, and track overdue work with admin and member access.</p>
+        </div>
+        <form id="auth-form" class="panel auth-card">
+          <div class="tabs" role="tablist">
+            <button class="tab active" type="button" data-mode="login">Login</button>
+            <button class="tab" type="button" data-mode="signup">Signup</button>
+          </div>
+          <label class="signup-only hidden">
+            Name
+            <input name="name" autocomplete="name" placeholder="Your name">
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" required>
+          </label>
+          <label class="signup-only hidden">
+            Role
+            <select name="role">
+              <option value="admin">Admin</option>
+              <option value="member">Member</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">Continue</button>
+          <p id="auth-message" class="message"></p>
+        </form>
+      </section>
+
+      <section id="app-view" class="hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1>Team Task Manager</h1>
+          </div>
+          <div class="user-chip">
+            <span id="user-name"></span>
+            <strong id="user-role"></strong>
+            <button id="logout" class="ghost" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="metrics" id="metrics"></section>
+
+        <section class="workbench">
+          <form id="project-form" class="panel">
+            <h2>Create Project</h2>
+            <label>
+              Project name
+              <input name="name" placeholder="Mobile app launch">
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="3" placeholder="Scope, goals, or timeline"></textarea>
+            </label>
+            <label>
+              Team members
+              <select name="memberIds" multiple></select>
+            </label>
+            <button class="primary" type="submit">Add project</button>
+            <p class="hint">Admins can create projects and assign members.</p>
+          </form>
+
+          <form id="task-form" class="panel">
+            <h2>Create Task</h2>
+            <label>
+              Task title
+              <input name="title" placeholder="Design dashboard wireframe">
+            </label>
+            <label>
+              Project
+              <select name="projectId"></select>
+            </label>
+            <label>
+              Assignee
+              <select name="assigneeId"></select>
+            </label>
+            <div class="two-col">
+              <label>
+                Status
+                <select name="status">
+                  <option value="todo">To do</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label>
+                Due date
+                <input name="dueDate" type="date">
+              </label>
+            </div>
+            <label>
+              Description
+              <textarea name="description" rows="3" placeholder="Acceptance notes"></textarea>
+            </label>
+            <button class="primary" type="submit">Add task</button>
+          </form>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel">
+            <div class="section-heading">
+              <h2>Projects</h2>
+              <span id="project-count"></span>
+            </div>
+            <div id="projects" class="list"></div>
+          </div>
+          <div class="panel">
+            <div class="section-heading">
+              <h2>Tasks</h2>
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="todo">To do</option>
+                <option value="in_progress">In progress</option>
+                <option value="done">Done</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div id="tasks" class="task-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
