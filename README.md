@@ -83,13 +83,3 @@ On Railway, set `JWT_SECRET` and `DATABASE_PATH`. The server automatically binds
 4. Add environment variable `DATABASE_PATH` as `./data/app.db`.
 5. Railway will run `npm start` automatically.
 6. Open the generated Railway URL and create the first admin account from the signup screen.
-
-## Demo Video Flow
-
-1. Signup as an admin.
-2. Signup as a member in another browser or after logout.
-3. Login as admin and create a project.
-4. Add the member to the project.
-5. Create tasks, assign due dates, and change statuses.
-6. Show the dashboard counts and overdue filter.
-7. Login as member and show restricted access.
