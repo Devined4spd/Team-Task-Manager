@@ -74,12 +74,3 @@ On Railway, set `JWT_SECRET` and `DATABASE_PATH`. The server automatically binds
 | `POST` | `/api/tasks` | Create task |
 | `PATCH` | `/api/tasks/:id` | Update task status, assignee, or due date |
 | `DELETE` | `/api/tasks/:id` | Delete task, admin only |
-
-## Railway Deployment
-
-1. Push this project to GitHub.
-2. Create a new Railway project from the GitHub repository.
-3. Add environment variable `JWT_SECRET` with a strong random value.
-4. Add environment variable `DATABASE_PATH` as `./data/app.db`.
-5. Railway will run `npm start` automatically.
-6. Open the generated Railway URL and create the first admin account from the signup screen.
